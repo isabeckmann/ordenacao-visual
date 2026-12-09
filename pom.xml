@@ -3,40 +3,63 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.acme</groupId>
     <artifactId>OrdenacaoVisual</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
+    <name>AlgoLab Desktop</name>
+    <description>Visualizador de algoritmos de ordenação em JavaFX</description>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <java.release>17</java.release>
+        <javafx.version>21.0.5</javafx.version>
+        <app.nome>AlgoLab</app.nome>
+        <app.modulo>com.acme.ordenacaovisual</app.modulo>
+        <app.mainClass>com.acme.ordenacaovisual.App</app.mainClass>
+        <app.launcherClass>com.acme.ordenacaovisual.Launcher</app.launcherClass>
+        <!-- Tipo do pacote nativo gerado pelo perfil "instalador":
+             app-image (pasta pronta, sem instalar) | exe | msi | deb | rpm | dmg | pkg -->
+        <jpackage.tipo>app-image</jpackage.tipo>
     </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>13</version>
+            <version>${javafx.version}</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>13</version>
+            <version>${javafx.version}</version>
         </dependency>
     </dependencies>
+
     <build>
+        <finalName>${app.nome}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.0</version>
+                <version>3.13.0</version>
                 <configuration>
-                    <release>11</release>
+                    <release>${java.release}</release>
                 </configuration>
             </plugin>
+
+            <!-- Execução e imagem nativa (jlink):
+                 mvn clean javafx:run          -> roda o app
+                 mvn clean javafx:jlink        -> target/AlgoLab/bin/AlgoLab (+ target/AlgoLab.zip) -->
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
-                <version>0.0.4</version>
+                <version>0.0.8</version>
                 <configuration>
-                    <mainClass>com.acme.ordenacaovisual.App</mainClass>
+                    <mainClass>${app.modulo}/${app.mainClass}</mainClass>
+                    <launcher>${app.nome}</launcher>
+                    <jlinkImageName>${app.nome}</jlinkImageName>
+                    <jlinkZipName>${app.nome}</jlinkZipName>
+                    <stripDebug>true</stripDebug>
+                    <noHeaderFiles>true</noHeaderFiles>
+                    <noManPages>true</noManPages>
                 </configuration>
                 <executions>
                     <execution>
@@ -68,16 +91,132 @@
                         <id>ide-profile</id>
                         <configuration>
                             <options>
-				<option>${profiler.jvmargs.arg1}</option>
-				<option>${profiler.jvmargs.arg2}</option>
-				<option>${profiler.jvmargs.arg3}</option>
-				<option>${profiler.jvmargs.arg4}</option>
-				<option>${profiler.jvmargs.arg5}</option>
+                                <option>${profiler.jvmargs.arg1}</option>
+                                <option>${profiler.jvmargs.arg2}</option>
+                                <option>${profiler.jvmargs.arg3}</option>
+                                <option>${profiler.jvmargs.arg4}</option>
+                                <option>${profiler.jvmargs.arg5}</option>
                             </options>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Empacotamento: mvn clean package -> target/AlgoLab.jar
+                 .jar único com o app + JavaFX (do sistema operacional em que foi gerado).
+                 Executar: java -jar target/AlgoLab.jar (ou duplo clique). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <!-- module-info de cada jar não vale dentro de um jar único -->
+                                        <exclude>module-info.class</exclude>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                        <exclude>META-INF/MANIFEST.MF</exclude>
+                                        <exclude>META-INF/versions/*/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>${app.launcherClass}</mainClass>
+                                    <manifestEntries>
+                                        <Implementation-Title>${project.name}</Implementation-Title>
+                                        <Implementation-Version>${project.version}</Implementation-Version>
+                                    </manifestEntries>
+                                </transformer>
+                            </transformers>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Pacote nativo com jpackage (JDK 17+), sem exigir Java instalado no PC de destino:
+             mvn clean package -Pinstalador                     -> target/dist/AlgoLab/ (app-image)
+             mvn clean package -Pinstalador -Djpackage.tipo=exe -> instalador Windows (requer WiX)
+             mvn clean package -Pinstalador -Djpackage.tipo=deb -> pacote Debian/Ubuntu -->
+        <profile>
+            <id>instalador</id>
+            <build>
+                <plugins>
+                    <!-- Copia só o .jar final para a pasta de entrada do jpackage
+                         (declarado antes do exec: na mesma fase, roda primeiro) -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <executions>
+                            <execution>
+                                <id>preparar-jpackage</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                                <configuration>
+                                    <target>
+                                        <delete dir="${project.build.directory}/jpackage-input"/>
+                                        <delete dir="${project.build.directory}/dist"/>
+                                        <copy file="${project.build.directory}/${app.nome}.jar"
+                                              todir="${project.build.directory}/jpackage-input"/>
+                                    </target>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.5.0</version>
+                        <executions>
+                            <execution>
+                                <id>jpackage</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <executable>jpackage</executable>
+                                    <arguments>
+                                        <argument>--type</argument>
+                                        <argument>${jpackage.tipo}</argument>
+                                        <argument>--name</argument>
+                                        <argument>${app.nome}</argument>
+                                        <argument>--app-version</argument>
+                                        <argument>${project.version}</argument>
+                                        <argument>--vendor</argument>
+                                        <argument>UNIJUI - Engenharia de Software</argument>
+                                        <argument>--input</argument>
+                                        <argument>${project.build.directory}/jpackage-input</argument>
+                                        <argument>--main-jar</argument>
+                                        <argument>${app.nome}.jar</argument>
+                                        <argument>--main-class</argument>
+                                        <argument>${app.launcherClass}</argument>
+                                        <argument>--dest</argument>
+                                        <argument>${project.build.directory}/dist</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
