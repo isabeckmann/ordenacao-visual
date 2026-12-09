@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.acme.ordenacaovisual.PrimaryController">
+    <top> 
+        <HBox spacing="10"> 
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <ComboBox fx:id="comboAlgoritmos" promptText="Algoritmo"/>
+            <ComboBox fx:id="comboCenario" promptText="Cenário"/>
+           
+            <Label text="Tamanho"/>
+            <Slider fx:id="sliderTamanho" min="5" max="100" value="30"/>
+            
+            <Label text="Velocidade"/>
+            <Slider fx:id="sliderVelocidade" min="5" max="200" value="100"/>
+            
+            <Button fx:id="btnGerar" text="Gerar" onAction="#gerarNovoArray"/>
+            <Button fx:id="btnOrdenar" text="Ordenar" onAction="#iniciarOrdenacao"/>
+            <Button fx:id="btnPausar" text="Pausar" onAction="#alternarPausa"/>
+            <Button fx:id="btnProximoPasso" text="Próximo passo" onAction="#avancarProximoPasso"/>
+        
+        </HBox>
+    </top>
+    
+    <center>
+        <HBox fx:id="containerBarras" spacing="2" alignment="BOTTOM_CENTER" minHeight="300"/>
+    </center>
+    
+    <right> 
+        <VBox spacing="10" prefWidth="250">
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label fx:id="lblComplexidade"/>
+            <Label fx:id="lblDescricao" wrapText="true"/>
+            <ListView fx:id="listPseudocodigo" />
+        </VBox>
+    </right>
+    
+     <bottom> 
+        <HBox spacing="10"> 
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label text="Status:"/>
+            <Label fx:id="lblStatus"/>
+            <Label text="Comparações:"/>
+            <Label fx:id="lblComparacoes" text="0"/>
+            <Label text="Trocas:"/>
+            <Label fx:id="lblTrocas"/>
+        </HBox>
+    </bottom>
+</BorderPane>
