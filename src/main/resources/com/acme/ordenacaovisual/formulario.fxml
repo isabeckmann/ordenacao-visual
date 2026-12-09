@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.acme.ordenacaovisual.FormularioController"
+      spacing="4" maxWidth="500">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Novo Cenário de Teste" styleClass="titulo-tela"/>
+
+    <!-- 1. Título -->
+    <Label text="Título do cenário *"/>
+    <TextField fx:id="txtTitulo" promptText="Mínimo 5 caracteres"/>
+    <Label fx:id="lblErroTitulo" styleClass="erro"/>
+
+    <!-- 2. Algoritmo -->
+    <Label text="Algoritmo recomendado *"/>
+    <ComboBox fx:id="comboAlgoritmo" promptText="Selecione" maxWidth="Infinity"/>
+    <Label fx:id="lblErroAlgoritmo" styleClass="erro"/>
+    
+    <!-- 3. Lista de valores -->
+    <Label text="Lista de valores *"/>
+    <TextField fx:id="txtValores" promptText="Ex.: 5, 3, 8, 1, 9" maxWidth="Infinity"/>
+    <Label fx:id="lblErroValores" styleClass="erro"/>
+    
+    <!-- 4. Dificuldade -->
+    <Label text="Dificuldade *"/>
+    <ComboBox fx:id="comboDificuldade" promptText="Selecione" maxWidth="Infinity"/>
+    <Label fx:id="lblErroDificuldade" styleClass="erro"/>
+    
+    <!-- 5. Descrição didática -->
+    <Label text="Descrição didática *"/>
+    <TextArea fx:id="txtDescricao" promptText="Máximo 200 caracteres" prefRowCount="3" wrapText="true" maxWidth="Infinity"/>
+    <Label fx:id="lblErroDescricao" styleClass="erro"/>
+    
+    <!-- 6. E-mail do autor -->
+    <Label text="E-mail do autor *"/>
+    <TextField fx:id="txtEmail"  promptText="nome@exemplo.com" maxWidth="Infinity"/>
+    <Label fx:id="lblErroEmail" styleClass="erro"/>
+    
+    <HBox spacing="10"> 
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+        <Button fx:id="btnSalvar" text="Salvar" onAction="#salvarCenario"/>
+        <Button fx:id="btnLimpar" text="Limpar" onAction="#limparFormulario"/>
+        <ProgressIndicator fx:id="progressoSalvar" visible="false"prefWidth="24" prefHeight="24"/>
+   
+    </HBox>
+
+</VBox>

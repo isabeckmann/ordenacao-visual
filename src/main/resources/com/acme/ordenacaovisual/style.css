@@ -1,0 +1,159 @@
+/* ===================== AlgoLab - style.css ===================== */
+
+/* Paleta do app: muda aqui, muda tudo */
+.root {
+    -cor-primaria: #3b82f6;
+    -cor-primaria-escura: #2563eb;
+    -cor-fundo: #f8fafc;
+    -cor-fundo-menu: #1e293b;
+    -cor-texto: #0f172a;
+    -cor-texto-suave: #64748b;
+    -cor-borda: #cbd5e1;
+    -cor-erro: #dc2626;
+    -cor-destaque: #fef08a;
+
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-background-color: -cor-fundo;
+}
+
+.label {
+    -fx-text-fill: -cor-texto;
+}
+
+/* ---------- Menu lateral ---------- */
+.menu-lateral {
+    -fx-background-color: -cor-fundo-menu;
+    -fx-pref-width: 180px;
+}
+
+.menu-titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 16 4;
+}
+
+.menu-lateral .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e2e8f0;
+    -fx-alignment: center-left;
+    -fx-padding: 10 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.menu-lateral .button:hover {
+    -fx-background-color: derive(-cor-fundo-menu, 25%);
+}
+
+.menu-lateral .button:pressed {
+    -fx-background-color: -cor-primaria;
+    -fx-text-fill: white;
+}
+
+/* ---------- Botões gerais ---------- */
+.button {
+    -fx-background-color: white;
+    -fx-border-color: -cor-borda;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #eef2f7;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* Botões de ação principal */
+#btnSalvar, #btnOrdenar {
+    -fx-background-color: -cor-primaria;
+    -fx-border-color: -cor-primaria;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+#btnSalvar:hover, #btnOrdenar:hover {
+    -fx-background-color: -cor-primaria-escura;
+}
+
+/* Botão perigoso */
+#btnExcluir {
+    -fx-text-fill: -cor-erro;
+    -fx-border-color: -cor-erro;
+}
+
+#btnExcluir:hover {
+    -fx-background-color: #fee2e2;
+}
+
+/* ---------- Campos ---------- */
+.text-field, .text-area, .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: -cor-borda;
+    -fx-background-color: white;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: -cor-primaria;
+}
+
+/* ---------- Formulário ---------- */
+.titulo-tela {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 12 0;
+}
+
+.erro {
+    -fx-text-fill: -cor-erro;
+    -fx-font-size: 11px;
+}
+
+/* ---------- Visualizador ---------- */
+#containerBarras {
+    -fx-background-color: white;
+    -fx-border-color: -cor-borda;
+    -fx-padding: 10;
+}
+
+/* Linha ativa do pseudocódigo */
+.list-view {
+    -fx-font-family: "Monospaced";
+}
+
+.list-view .list-cell:filled:selected,
+.list-view:focused .list-cell:filled:selected {
+    -fx-background-color: -cor-destaque;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+#lblStatus {
+    -fx-text-fill: -cor-texto-suave;
+    -fx-font-style: italic;
+}
+
+#lblComparacoes, #lblTrocas {
+    -fx-font-weight: bold;
+    -fx-text-fill: -cor-primaria;
+}
+
+/* ---------- Tabela de cenários ---------- */
+.table-view {
+    -fx-border-color: -cor-borda;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -cor-primaria;
+}
+
+#lblMensagem {
+    -fx-text-fill: -cor-erro;
+}
