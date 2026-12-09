@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.acme.ordenacaovisual.CenariosController">
+    <top>
+        <HBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <TextField fx:id="txtBusca" promptText="Buscar por título..."/>
+            <ComboBox fx:id="comboFiltroAlgoritmo" promptText="Algoritmo"/>
+            <ComboBox fx:id="comboFiltroDificuldade" promptText="Dificuldade"/>
+            <Button fx:id="btnAtualizar" text="Atualizar" onAction="#atualizarLista"/>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <TableView fx:id="tabelaCenarios">
+                <columns>
+                    <TableColumn fx:id="colTitulo"      text="Título"      prefWidth="200"/>
+                    <TableColumn fx:id="colAlgoritmo"   text="Algoritmo"   prefWidth="120"/>
+                    <TableColumn fx:id="colDificuldade" text="Dificuldade" prefWidth="120"/>
+                    <TableColumn fx:id="colAutor"       text="Autor"       prefWidth="120"/>
+                </columns>
+            </TableView>
+            <ProgressIndicator fx:id="progresso" visible="false"/>
+        </StackPane>
+    </center>
+
+    <bottom>
+         <HBox spacing="10"> 
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label fx:id="lblMensagem" text=""/>
+        
+            <Button fx:id="btnCarregarNoVisualizador" text="Carregar no Visualizador" onAction="#carregarNoVisualizador"/>
+            <Button fx:id="btnEditar" text="Editar" onAction="#editarCenario"/>
+            <Button fx:id="btnExcluir" text="Excluir" onAction="#excluirCenario"/>
+            <Button fx:id="btnSimularFalhaRede" text="Simular Falha de Rede" onAction="#simularFalha"/>
+            <Button fx:id="btnTentarNovamente" text="Tentar Novamente" onAction="#tentarNovamente" disable="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
