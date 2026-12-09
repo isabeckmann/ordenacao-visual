@@ -45,7 +45,7 @@
         <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
         <Button fx:id="btnSalvar" text="Salvar" onAction="#salvarCenario"/>
         <Button fx:id="btnLimpar" text="Limpar" onAction="#limparFormulario"/>
-        <ProgressIndicator fx:id="progressoSalvar" visible="false"prefWidth="24" prefHeight="24"/>
+        <ProgressIndicator fx:id="progressoSalvar" visible="false" prefWidth="24" prefHeight="24"/>
    
     </HBox>
 

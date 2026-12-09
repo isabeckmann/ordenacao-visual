@@ -6,7 +6,7 @@
 
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="com.acme.ordenacaovisual.PrimaryController">
+    fx:controller="com.acme.ordenacaovisual.VisualizadorController">
     <top> 
         <HBox spacing="10"> 
         <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
@@ -48,7 +48,7 @@
             <Label text="Comparações:"/>
             <Label fx:id="lblComparacoes" text="0"/>
             <Label text="Trocas:"/>
-            <Label fx:id="lblTrocas"/>
+            <Label fx:id="lblTrocas" text="0"/>
         </HBox>
     </bottom>
 </BorderPane>

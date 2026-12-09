@@ -9,30 +9,40 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 /**
- * JavaFX App
+ * Ponto de entrada JavaFX do AlgoLab.
+ *
+ * Carrega a janela principal (main.fxml: menu lateral + área central) e
+ * delega toda a navegação ao {@link MainController}.
+ *
+ * Para executar pelo .jar "gordo" use a classe {@link Launcher}.
  */
 public class App extends Application {
 
-    private static Scene scene;
+    private MainController mainController;
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("main.fxml"));
+        Parent root = loader.load();
+        mainController = loader.getController();
+
+        Scene scene = new Scene(root, 1100, 680);
         stage.setScene(scene);
+        stage.setMinWidth(900);
+        stage.setMinHeight(560);
+        stage.setTitle("AlgoLab");
+        mainController.atualizarTituloJanela();
         stage.show();
     }
 
-    static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
-
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
+    @Override
+    public void stop() {
+        if (mainController != null) {
+            mainController.encerrar();
+        }
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
-
 }
