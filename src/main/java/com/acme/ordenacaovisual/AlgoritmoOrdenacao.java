@@ -11,7 +11,6 @@ package com.acme.ordenacaovisual;
  * Depois de criar a classe, registre-a em {@link CatalogoAlgoritmos}.
  */
 public interface AlgoritmoOrdenacao {
-<<<<<<< HEAD
 
     /** Metadados didáticos: nome, Big O, descrição e pseudocódigo. */
     InfoAlgoritmo getInfo();
@@ -26,10 +25,5 @@ public interface AlgoritmoOrdenacao {
      * @param array    valores a ordenar (alterados no próprio array)
      * @param callback quem recebe cada passo para animar
      */
-=======
-    
-    InfoAlgoritmo getInfo();
-    
->>>>>>> stash
     void ordenar(int[] array, VisualizadorCallback callback) throws InterruptedException;
 }
