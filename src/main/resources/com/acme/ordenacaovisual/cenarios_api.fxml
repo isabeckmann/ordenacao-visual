@@ -5,42 +5,63 @@
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.acme.ordenacaovisual.CenariosController">
+            fx:controller="com.acme.ordenacaovisual.CenariosController"
+            styleClass="painel-tela">
     <top>
-        <HBox spacing="10">
-            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <TextField fx:id="txtBusca" promptText="Buscar por título..."/>
-            <ComboBox fx:id="comboFiltroAlgoritmo" promptText="Algoritmo"/>
-            <ComboBox fx:id="comboFiltroDificuldade" promptText="Dificuldade"/>
-            <Button fx:id="btnAtualizar" text="Atualizar" onAction="#atualizarLista"/>
-        </HBox>
+        <VBox spacing="8">
+            <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
+            <Label text="Cenários da API" styleClass="titulo-tela"/>
+            <Label fx:id="lblEnderecoApi" styleClass="subtitulo-tela"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-ferramentas">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBusca" promptText="Título, descrição ou autor..." HBox.hgrow="ALWAYS"/>
+                <Label text="Algoritmo:"/>
+                <ComboBox fx:id="comboFiltroAlgoritmo" prefWidth="140"/>
+                <Label text="Dificuldade:"/>
+                <ComboBox fx:id="comboFiltroDificuldade" prefWidth="110"/>
+                <Button fx:id="btnLimparFiltros" text="Limpar filtros" onAction="#limparFiltros"/>
+                <Button fx:id="btnAtualizar" text="Atualizar (GET)" onAction="#atualizarLista"/>
+            </HBox>
+        </VBox>
     </top>
 
     <center>
         <StackPane>
+            <padding><Insets top="0" right="16" bottom="0" left="16"/></padding>
             <TableView fx:id="tabelaCenarios">
                 <columns>
-                    <TableColumn fx:id="colTitulo"      text="Título"      prefWidth="200"/>
+                    <TableColumn fx:id="colId"          text="#"           prefWidth="45"/>
+                    <TableColumn fx:id="colTitulo"      text="Título"      prefWidth="230"/>
                     <TableColumn fx:id="colAlgoritmo"   text="Algoritmo"   prefWidth="120"/>
-                    <TableColumn fx:id="colDificuldade" text="Dificuldade" prefWidth="120"/>
-                    <TableColumn fx:id="colAutor"       text="Autor"       prefWidth="120"/>
+                    <TableColumn fx:id="colDificuldade" text="Dificuldade" prefWidth="95"/>
+                    <TableColumn fx:id="colQuantidade"  text="Valores"     prefWidth="70"/>
+                    <TableColumn fx:id="colAutor"       text="Autor"       prefWidth="190"/>
                 </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
             </TableView>
-            <ProgressIndicator fx:id="progresso" visible="false"/>
+            <ProgressIndicator fx:id="progresso" visible="false" maxWidth="60" maxHeight="60"/>
         </StackPane>
     </center>
 
     <bottom>
-         <HBox spacing="10"> 
-            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <Label fx:id="lblMensagem" text=""/>
-        
-            <Button fx:id="btnCarregarNoVisualizador" text="Carregar no Visualizador" onAction="#carregarNoVisualizador"/>
-            <Button fx:id="btnEditar" text="Editar" onAction="#editarCenario"/>
-            <Button fx:id="btnExcluir" text="Excluir" onAction="#excluirCenario"/>
-            <Button fx:id="btnSimularFalhaRede" text="Simular Falha de Rede" onAction="#simularFalha"/>
-            <Button fx:id="btnTentarNovamente" text="Tentar Novamente" onAction="#tentarNovamente" disable="true"/>
-        </HBox>
+        <VBox spacing="8">
+            <padding><Insets top="10" right="16" bottom="16" left="16"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="lblMensagem" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button fx:id="btnTentarNovamente" text="Tentar novamente" onAction="#tentarNovamente" disable="true"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="btnCarregarNoVisualizador" text="Carregar no Visualizador" onAction="#carregarNoVisualizador"/>
+                <Button fx:id="btnEditar" text="Editar (PUT)" onAction="#editarCenario"/>
+                <Button fx:id="btnExcluir" text="Excluir (DELETE)" onAction="#excluirCenario"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblContagem" styleClass="subtitulo-tela"/>
+                <Button fx:id="btnSimularFalhaRede" text="Simular falha de rede" onAction="#simularFalha"/>
+            </HBox>
+        </VBox>
     </bottom>
 
 </BorderPane>

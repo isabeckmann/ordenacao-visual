@@ -15,9 +15,9 @@
             <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
             
             <Label text="AlgoLab" styleClass="menu-titulo"/>
-            <Button text="Visualizador" onAction="#abrirVisualizador" maxWidth="Infinity" />
-            <Button text="Cenários" onAction="#abrirCenarios" maxWidth="Infinity" />
-            <Button text="Novo Cenário" onAction="#abrirNovoCenario" maxWidth="Infinity" />
+            <Button fx:id="btnMenuVisualizador" text="Visualizador" onAction="#abrirVisualizador" maxWidth="Infinity" />
+            <Button fx:id="btnMenuCenarios" text="Cenários" onAction="#abrirCenarios" maxWidth="Infinity" />
+            <Button fx:id="btnMenuNovoCenario" text="Novo Cenário" onAction="#abrirNovoCenario" maxWidth="Infinity" />
         </VBox>
     </left>
     <center>

@@ -10,6 +10,7 @@
     -cor-texto-suave: #64748b;
     -cor-borda: #cbd5e1;
     -cor-erro: #dc2626;
+    -cor-sucesso: #15803d;
     -cor-destaque: #fef08a;
 
     -fx-font-family: "System";
@@ -47,6 +48,12 @@
     -fx-background-color: derive(-cor-fundo-menu, 25%);
 }
 
+.menu-lateral .button.menu-ativo {
+    -fx-background-color: -cor-primaria;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
 .menu-lateral .button:pressed {
     -fx-background-color: -cor-primaria;
     -fx-text-fill: white;
@@ -71,14 +78,14 @@
 }
 
 /* Botões de ação principal */
-#btnSalvar, #btnOrdenar {
+#btnSalvar, #btnOrdenar, #btnAtualizar {
     -fx-background-color: -cor-primaria;
     -fx-border-color: -cor-primaria;
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
 
-#btnSalvar:hover, #btnOrdenar:hover {
+#btnSalvar:hover, #btnOrdenar:hover, #btnAtualizar:hover {
     -fx-background-color: -cor-primaria-escura;
 }
 
@@ -104,6 +111,12 @@
     -fx-border-color: -cor-primaria;
 }
 
+/* Campo com erro de validação */
+.text-field.campo-invalido, .text-area.campo-invalido, .combo-box.campo-invalido {
+    -fx-border-color: -cor-erro;
+    -fx-border-width: 1.5;
+}
+
 /* ---------- Formulário ---------- */
 .titulo-tela {
     -fx-font-size: 20px;
@@ -114,6 +127,50 @@
 .erro {
     -fx-text-fill: -cor-erro;
     -fx-font-size: 11px;
+}
+
+.contador {
+    -fx-text-fill: -cor-texto-suave;
+    -fx-font-size: 11px;
+}
+
+.contador-excedido {
+    -fx-text-fill: -cor-erro;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Padrão das telas ---------- */
+.painel-tela, .painel-tela > .viewport {
+    -fx-background-color: -cor-fundo;
+}
+
+.subtitulo-tela {
+    -fx-text-fill: -cor-texto-suave;
+    -fx-font-size: 12px;
+}
+
+.barra-ferramentas {
+    -fx-padding: 8 0 4 0;
+}
+
+/* ---------- Mensagens de status (carregando, sucesso, erro) ---------- */
+.msg-info {
+    -fx-text-fill: -cor-texto-suave;
+}
+
+.msg-carregando {
+    -fx-text-fill: -cor-primaria-escura;
+    -fx-font-style: italic;
+}
+
+.msg-sucesso {
+    -fx-text-fill: -cor-sucesso;
+    -fx-font-weight: bold;
+}
+
+.msg-erro {
+    -fx-text-fill: -cor-erro;
+    -fx-font-weight: bold;
 }
 
 /* ---------- Visualizador ---------- */
@@ -154,6 +211,15 @@
     -fx-background-color: -cor-primaria;
 }
 
-#lblMensagem {
-    -fx-text-fill: -cor-erro;
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+#btnTentarNovamente:disabled {
+    -fx-opacity: 0.35;
+}
+
+#btnSimularFalhaRede {
+    -fx-text-fill: -cor-texto-suave;
+    -fx-border-style: dashed;
 }

@@ -6,6 +6,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
@@ -61,6 +62,9 @@ public class MainController {
     private static final String TITULO_APP = "AlgoLab";
 
     @FXML private BorderPane rootPane;
+    @FXML private Button btnMenuVisualizador;
+    @FXML private Button btnMenuCenarios;
+    @FXML private Button btnMenuNovoCenario;
 
     private final Map<Tela, TelaCarregada> cache = new EnumMap<>(Tela.class);
     private Tela telaAtual;
@@ -110,6 +114,7 @@ public class MainController {
         rootPane.setCenter(destino.raiz);
         telaAtual = tela;
         atualizarTituloJanela(tela);
+        marcarMenuAtivo(tela);
 
         if (destino.controller instanceof TelaController) {
             ((TelaController) destino.controller).aoExibir();
@@ -222,6 +227,23 @@ public class MainController {
         painel.setMaxWidth(520);
 
         return new TelaCarregada(painel, null, false);
+    }
+
+    /** Destaca no menu lateral o botão da tela que está aberta. */
+    private void marcarMenuAtivo(Tela tela) {
+        Map<Tela, Button> botoes = new EnumMap<>(Tela.class);
+        botoes.put(Tela.VISUALIZADOR, btnMenuVisualizador);
+        botoes.put(Tela.CENARIOS, btnMenuCenarios);
+        botoes.put(Tela.NOVO_CENARIO, btnMenuNovoCenario);
+
+        for (Map.Entry<Tela, Button> e : botoes.entrySet()) {
+            Button b = e.getValue();
+            if (b == null) continue;
+            b.getStyleClass().remove("menu-ativo");
+            if (e.getKey() == tela) {
+                b.getStyleClass().add("menu-ativo");
+            }
+        }
     }
 
     /** Atualiza o título da janela conforme a tela atual (o App chama após criar a Scene). */

@@ -22,10 +22,11 @@ public final class CatalogoAlgoritmos {
 
     private static List<AlgoritmoOrdenacao> criar() {
         List<AlgoritmoOrdenacao> lista = new ArrayList<>();
-        // TODO (Pessoa 3): registrar os algoritmos aqui, por exemplo:
-        // lista.add(new BubbleSort());
-        // lista.add(new SelectionSort());
-        // lista.add(new InsertionSort());
+        lista.add(new BubbleSort());
+        lista.add(new SelectionSort());
+        lista.add(new InsertionSort());
+        lista.add(new MergeSort());
+        lista.add(new QuickSort());
         return Collections.unmodifiableList(lista);
     }
 
