@@ -6,10 +6,13 @@
 
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="com.acme.ordenacaovisual.VisualizadorController">
-    <top> 
-        <HBox spacing="10"> 
-        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    fx:controller="com.acme.ordenacaovisual.VisualizadorController"
+    styleClass="painel-tela">
+    <top>
+        <VBox spacing="6">
+        <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
+        <Label text="Visualizador de Ordenação" styleClass="titulo-tela"/>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-ferramentas">
             <ComboBox fx:id="comboAlgoritmos" promptText="Algoritmo"/>
             <ComboBox fx:id="comboCenario" promptText="Cenário"/>
            
@@ -23,8 +26,8 @@
             <Button fx:id="btnOrdenar" text="Ordenar" onAction="#iniciarOrdenacao"/>
             <Button fx:id="btnPausar" text="Pausar" onAction="#alternarPausa"/>
             <Button fx:id="btnProximoPasso" text="Próximo passo" onAction="#avancarProximoPasso"/>
-        
         </HBox>
+        </VBox>
     </top>
     
     <center>
