@@ -2,56 +2,104 @@
 
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.geometry.Insets?>
-
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
     fx:controller="com.acme.ordenacaovisual.VisualizadorController"
     styleClass="painel-tela">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <!-- TOPO: cabeçalho + barra de controles -->
     <top>
-        <VBox spacing="6">
-        <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
-        <Label text="Visualizador de Ordenação" styleClass="titulo-tela"/>
-        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-ferramentas">
-            <ComboBox fx:id="comboAlgoritmos" promptText="Algoritmo"/>
-            <ComboBox fx:id="comboCenario" promptText="Cenário"/>
-           
-            <Label text="Tamanho"/>
-            <Slider fx:id="sliderTamanho" min="5" max="100" value="30"/>
-            
-            <Label text="Velocidade"/>
-            <Slider fx:id="sliderVelocidade" min="5" max="200" value="100"/>
-            
-            <Button fx:id="btnGerar" text="Gerar" onAction="#gerarNovoArray"/>
-            <Button fx:id="btnOrdenar" text="Ordenar" onAction="#iniciarOrdenacao"/>
-            <Button fx:id="btnPausar" text="Pausar" onAction="#alternarPausa"/>
-            <Button fx:id="btnProximoPasso" text="Próximo passo" onAction="#avancarProximoPasso"/>
-        </HBox>
+        <VBox spacing="12">
+            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
+
+            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="card,cabecalho">
+                <SVGPath styleClass="estrela" scaleX="1.8" scaleY="1.8"
+                         content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                <VBox spacing="2">
+                    <Label text="Visualizador de Ordenação" styleClass="titulo-tela"/>
+                    <Label text="Observe o funcionamento de diferentes algoritmos de ordenação!" styleClass="subtitulo-tela"/>
+                </VBox>
+            </HBox>
+
+            <FlowPane hgap="10" vgap="10">
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="card">
+                    <ComboBox fx:id="comboAlgoritmos" promptText="Algoritmo" prefWidth="140"/>
+                    <ComboBox fx:id="comboCenario" promptText="Cenário" prefWidth="150"/>
+                    <Region prefWidth="6"/>
+                    <Label text="Tamanho" styleClass="rotulo-forte"/>
+                    <Slider fx:id="sliderTamanho" min="5" max="100" value="30" prefWidth="85"/>
+                    <Label fx:id="lblValorTamanho" text="30" styleClass="valor-slider"/>
+                    <Label text="Velocidade" styleClass="rotulo-forte"/>
+                    <Slider fx:id="sliderVelocidade" min="5" max="200" value="100" prefWidth="85"/>
+                    <Label fx:id="lblValorVelocidade" text="50%" styleClass="valor-slider"/>
+                </HBox>
+
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="card">
+                    <Button fx:id="btnGerar" text="Novo array" onAction="#gerarNovoArray">
+                        <graphic><SVGPath styleClass="icone" content="M8 1a7 7 0 1 0 7 7h-2.2A4.8 4.8 0 1 1 8 3.2V6l4-3.8L8-1.6z"/></graphic>
+                    </Button>
+                    <Button fx:id="btnOrdenar" text="Ordenar" onAction="#iniciarOrdenacao">
+                        <graphic><SVGPath styleClass="icone" content="M2 0l12 7.5L2 15z"/></graphic>
+                    </Button>
+                    <Button fx:id="btnPausar" text="Pausar" onAction="#alternarPausa">
+                        <graphic><SVGPath styleClass="icone" content="M2 1h4v13H2zM9 1h4v13H9z"/></graphic>
+                    </Button>
+                    <Button fx:id="btnProximoPasso" text="Próximo passo" onAction="#avancarProximoPasso">
+                        <graphic><SVGPath styleClass="icone" content="M1 1l9 6.5L1 14zM11 1h3v13h-3z"/></graphic>
+                    </Button>
+                </HBox>
+            </FlowPane>
         </VBox>
     </top>
-    
+
+    <!-- CENTRO: onde as barras aparecem -->
     <center>
-        <HBox fx:id="containerBarras" spacing="2" alignment="BOTTOM_CENTER" minHeight="300"/>
+        <HBox fx:id="containerBarras" spacing="3" alignment="BOTTOM_CENTER" minHeight="300"/>
     </center>
-    
-    <right> 
-        <VBox spacing="10" prefWidth="250">
-        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <Label fx:id="lblComplexidade"/>
-            <Label fx:id="lblDescricao" wrapText="true"/>
-            <ListView fx:id="listPseudocodigo" />
+
+    <!-- DIREITA: complexidade, descrição e pseudocódigo -->
+    <right>
+        <VBox spacing="12" prefWidth="300" maxWidth="300">
+            <BorderPane.margin><Insets left="14"/></BorderPane.margin>
+
+            <VBox spacing="10" styleClass="card">
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="caixa-complexidade">
+                    <SVGPath styleClass="icone-info" content="M6 0a5 5 0 0 0-3 9v2h6V9a5 5 0 0 0-3-9zM3.5 12h5v1.5h-5z"/>
+                    <Label fx:id="lblComplexidade" wrapText="true" minHeight="-Infinity" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+                <Label fx:id="lblDescricao" wrapText="true" minHeight="-Infinity"/>
+            </VBox>
+
+            <VBox spacing="8" styleClass="card" VBox.vgrow="ALWAYS">
+                <Label text="&lt;/&gt;  Pseudocódigo" styleClass="titulo-pseudocodigo"/>
+                <ListView fx:id="listPseudocodigo" VBox.vgrow="ALWAYS" minHeight="170"/>
+            </VBox>
         </VBox>
     </right>
-    
-     <bottom> 
-        <HBox spacing="10"> 
-        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <Label text="Status:"/>
+
+    <!-- BAIXO: status e métricas -->
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_LEFT" styleClass="card">
+            <BorderPane.margin><Insets top="12"/></BorderPane.margin>
+            <SVGPath styleClass="icone-info" fillRule="EVEN_ODD"
+                     content="M8 0a8 8 0 1 0 .01 0zM7 7h2v6H7zM7 3h2v2H7z"/>
+            <Label text="Status:" styleClass="rotulo-forte"/>
             <Label fx:id="lblStatus"/>
+            <Label text="•"/>
             <Label text="Comparações:"/>
             <Label fx:id="lblComparacoes" text="0"/>
+            <Label text="•"/>
             <Label text="Trocas:"/>
             <Label fx:id="lblTrocas" text="0"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="10" alignment="CENTER">
+                <SVGPath styleClass="estrela" scaleX="1.3" scaleY="1.3" rotate="-10" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                <SVGPath styleClass="estrela-azul" scaleX="1.1" scaleY="1.1" rotate="6" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                <SVGPath styleClass="estrela-verde" rotate="-4" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+            </HBox>
         </HBox>
     </bottom>
 </BorderPane>

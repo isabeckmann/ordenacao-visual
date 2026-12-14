@@ -1,6 +1,7 @@
 package com.acme.ordenacaovisual;
 
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
@@ -30,6 +31,8 @@ public class VisualizadorController implements VisualizadorCallback, TelaControl
     @FXML private ComboBox<String> comboCenario;
     @FXML private Slider sliderVelocidade;
     @FXML private Slider sliderTamanho;
+    @FXML private Label lblValorTamanho;
+    @FXML private Label lblValorVelocidade;
     @FXML private Button btnGerar;
     @FXML private Button btnOrdenar;
     @FXML private Button btnPausar;
@@ -74,10 +77,11 @@ public class VisualizadorController implements VisualizadorCallback, TelaControl
     private int totalTrocas = 0;
 
     // --- Cores Padrão ---
-    private static final Color COR_PADRAO = Color.CORNFLOWERBLUE;
-    private static final Color COR_COMPARANDO = Color.CRIMSON;
-    private static final Color COR_TROCANDO = Color.DARKORANGE;
-    private static final Color COR_ORDENADO = Color.SEAGREEN;
+    // Cores com contraste mínimo de 3:1 contra o fundo branco (WCAG 1.4.11)
+    private static final Color COR_PADRAO = Color.web("#db2777");     // rosa
+    private static final Color COR_COMPARANDO = Color.web("#7c3aed"); // roxo
+    private static final Color COR_TROCANDO = Color.web("#d97706");   // laranja
+    private static final Color COR_ORDENADO = Color.web("#16a34a");   // verde
 
     @FXML
     public void initialize() {
@@ -103,6 +107,15 @@ public class VisualizadorController implements VisualizadorCallback, TelaControl
 
         atualizarDelay();
         sliderVelocidade.valueProperty().addListener((obs, oldVal, newVal) -> atualizarDelay());
+
+        // Mostra o valor atual ao lado de cada slider
+        if (lblValorTamanho != null) {
+            lblValorTamanho.textProperty().bind(sliderTamanho.valueProperty().asString("%.0f"));
+        }
+        if (lblValorVelocidade != null) {
+            lblValorVelocidade.textProperty().bind(Bindings.format("%.0f%%",
+                    sliderVelocidade.valueProperty().divide(sliderVelocidade.getMax()).multiply(100)));
+        }
 
         atualizarPainelDidatico();
         gerarNovoArray();
@@ -220,8 +233,8 @@ public class VisualizadorController implements VisualizadorCallback, TelaControl
         for (int i = 0; i < valores.length; i++) {
             Rectangle rect = new Rectangle(larguraBarra, valores[i]);
             rect.setFill(COR_PADRAO);
-            rect.setArcWidth(4);
-            rect.setArcHeight(4);
+            rect.setArcWidth(8);
+            rect.setArcHeight(8);
             barras[i] = rect;
             containerBarras.getChildren().add(rect);
         }

@@ -100,6 +100,21 @@ public class CenariosController implements TelaController {
         colTitulo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTitulo()));
         colAlgoritmo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getAlgoritmo()));
         colDificuldade.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getDificuldade()));
+        // Dificuldade aparece como uma etiqueta colorida (verde / amarela / rosa)
+        colDificuldade.setCellFactory(coluna -> new TableCell<Cenario, String>() {
+            @Override
+            protected void updateItem(String dificuldade, boolean vazio) {
+                super.updateItem(dificuldade, vazio);
+                setText(null);
+                if (vazio || dificuldade == null) {
+                    setGraphic(null);
+                    return;
+                }
+                Label etiqueta = new Label(dificuldade);
+                etiqueta.getStyleClass().addAll("badge", classeDaDificuldade(dificuldade));
+                setGraphic(etiqueta);
+            }
+        });
         colQuantidade.setCellValueFactory(c -> new ReadOnlyObjectWrapper<Number>(c.getValue().getValores().size()));
         colAutor.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getEmailAutor()));
 
@@ -349,5 +364,13 @@ public class CenariosController implements TelaController {
                 return;
             }
         }
+    }
+
+    /** Classe CSS da etiqueta de dificuldade (ver style.css). */
+    private static String classeDaDificuldade(String dificuldade) {
+        String d = dificuldade.trim().toLowerCase();
+        if (d.startsWith("f")) return "badge-facil";
+        if (d.startsWith("m")) return "badge-medio";
+        return "badge-dificil";
     }
 }

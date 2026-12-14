@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
@@ -11,13 +10,36 @@
     fx:controller="com.acme.ordenacaovisual.MainController"
     stylesheets="@style.css">
     <left>
-        <VBox styleClass="menu-lateral" spacing="8">
-            <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
-            
-            <Label text="AlgoLab" styleClass="menu-titulo"/>
-            <Button fx:id="btnMenuVisualizador" text="Visualizador" onAction="#abrirVisualizador" maxWidth="Infinity" />
-            <Button fx:id="btnMenuCenarios" text="Cenários" onAction="#abrirCenarios" maxWidth="Infinity" />
-            <Button fx:id="btnMenuNovoCenario" text="Novo Cenário" onAction="#abrirNovoCenario" maxWidth="Infinity" />
+        <VBox styleClass="menu-lateral" spacing="12">
+            <padding><Insets top="22" right="14" bottom="16" left="14"/></padding>
+
+            <HBox spacing="2" alignment="CENTER_LEFT">
+                <padding><Insets bottom="14"/></padding>
+                <Label text="AlgoLab" styleClass="menu-titulo"/>
+                <VBox spacing="0" alignment="TOP_LEFT">
+                    <SVGPath styleClass="estrela-amarela" scaleX="1.25" scaleY="1.25" rotate="12" translateY="-6" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                    <SVGPath styleClass="brilho" scaleX="0.6" scaleY="0.6" translateX="10" translateY="-4" content="M8.00 0.00 L9.56 6.44 L16.00 8.00 L9.56 9.56 L8.00 16.00 L6.44 9.56 L0.00 8.00 L6.44 6.44 Z"/>
+                </VBox>
+            </HBox>
+
+            <Button fx:id="btnMenuVisualizador" text="Visualizador" onAction="#abrirVisualizador" maxWidth="Infinity">
+                <graphic><SVGPath styleClass="icone" content="M1 15h4V8H1zM6.5 15h4V2h-4zM12 15h4V10h-4z"/></graphic>
+            </Button>
+            <Button fx:id="btnMenuCenarios" text="Cenários" onAction="#abrirCenarios" maxWidth="Infinity">
+                <graphic><SVGPath styleClass="icone" content="M4 0h8v5a4 4 0 0 1-8 0zM0 1h3v3.5A2.5 2.5 0 0 1 0 2zM16 1h-3v3.5A2.5 2.5 0 0 0 16 2zM7 9h2v3H7zM4 12h8v3H4z"/></graphic>
+            </Button>
+            <Button fx:id="btnMenuNovoCenario" text="Novo Cenário" onAction="#abrirNovoCenario" maxWidth="Infinity">
+                <graphic><SVGPath styleClass="icone" content="M7 1h2v6h6v2H9v6H7V9H1V7h6z"/></graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox spacing="14" alignment="BOTTOM_CENTER">
+                <padding><Insets bottom="6"/></padding>
+                <SVGPath styleClass="estrela" scaleX="2.0" scaleY="2.0" rotate="-12" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                <SVGPath styleClass="brilho" scaleX="0.8" scaleY="0.8" translateY="-22" content="M8.00 0.00 L9.56 6.44 L16.00 8.00 L9.56 9.56 L8.00 16.00 L6.44 9.56 L0.00 8.00 L6.44 6.44 Z"/>
+                <SVGPath styleClass="estrela-azul" scaleX="1.5" scaleY="1.5" rotate="8" translateY="-4" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                <SVGPath styleClass="estrela-verde" scaleX="1.2" scaleY="1.2" rotate="-6" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+            </HBox>
         </VBox>
     </left>
     <center>
