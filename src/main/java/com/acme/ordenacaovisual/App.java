@@ -52,10 +52,10 @@ public class App extends Application {
         Parent root = loader.load();
         mainController = loader.getController();
 
-        Scene scene = new Scene(root, 1100, 680);
+        Scene scene = new Scene(root, 1280, 760);
         stage.setScene(scene);
-        stage.setMinWidth(900);
-        stage.setMinHeight(560);
+        stage.setMinWidth(1180);
+        stage.setMinHeight(700);
         stage.setTitle("AlgoLab");
         mainController.atualizarTituloJanela();
         stage.show();

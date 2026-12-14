@@ -2,41 +2,76 @@
 
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.acme.ordenacaovisual.CenariosController"
             styleClass="painel-tela">
-    <top>
-        <VBox spacing="8">
-            <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
-            <Label text="Cenários da API" styleClass="titulo-tela"/>
-            <Label fx:id="lblEnderecoApi" styleClass="subtitulo-tela"/>
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
 
-            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-ferramentas">
-                <Label text="Buscar:"/>
-                <TextField fx:id="txtBusca" promptText="Título, descrição ou autor..." HBox.hgrow="ALWAYS"/>
-                <Label text="Algoritmo:"/>
-                <ComboBox fx:id="comboFiltroAlgoritmo" prefWidth="140"/>
-                <Label text="Dificuldade:"/>
-                <ComboBox fx:id="comboFiltroDificuldade" prefWidth="110"/>
-                <Button fx:id="btnLimparFiltros" text="Limpar filtros" onAction="#limparFiltros"/>
-                <Button fx:id="btnAtualizar" text="Atualizar (GET)" onAction="#atualizarLista"/>
+    <!-- TOPO: cabeçalho + busca e filtros -->
+    <top>
+        <VBox spacing="12">
+            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
+
+            <HBox spacing="16" alignment="CENTER_LEFT" styleClass="card,cabecalho">
+                <SVGPath styleClass="icone-trofeu" scaleX="2.2" scaleY="2.2"
+                         content="M4 0h8v5a4 4 0 0 1-8 0zM0 1h3v3.5A2.5 2.5 0 0 1 0 2zM16 1h-3v3.5A2.5 2.5 0 0 0 16 2zM7 9h2v3H7zM4 12h8v3H4z"/>
+                <VBox spacing="2">
+                    <padding><Insets left="10"/></padding>
+                    <Label text="Cenários da API" styleClass="titulo-tela"/>
+                    <Label text="Explore e gerencie os cenários disponíveis na base de dados!" styleClass="subtitulo-tela"/>
+                    <Label fx:id="lblEnderecoApi" styleClass="contador"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="campo-busca" HBox.hgrow="ALWAYS" minWidth="180">
+                    <SVGPath styleClass="icone-roxo" fillRule="EVEN_ODD"
+                             content="M6.5 0a6.5 6.5 0 0 1 5.2 10.4l4.3 4.2-1.4 1.4-4.2-4.3A6.5 6.5 0 1 1 6.5 0zm0 2a4.5 4.5 0 1 0 .01 0z"/>
+                    <TextField fx:id="txtBusca" promptText="Buscar por título, descrição ou autor..." HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="6" alignment="CENTER_LEFT" styleClass="pilula-filtro">
+                    <SVGPath styleClass="icone-roxo" content="M8 0l8 4-8 4-8-4zM0 8l2-1 6 3 6-3 2 1-8 4zM0 12l2-1 6 3 6-3 2 1-8 4z"/>
+                    <Label text="Algoritmo:" styleClass="rotulo-forte" minWidth="-Infinity"/>
+                    <ComboBox fx:id="comboFiltroAlgoritmo" prefWidth="125" minWidth="-Infinity"/>
+                </HBox>
+                <HBox spacing="6" alignment="CENTER_LEFT" styleClass="pilula-filtro">
+                    <SVGPath styleClass="icone-roxo" content="M1 15h4V8H1zM6.5 15h4V2h-4zM12 15h4V10h-4z"/>
+                    <Label text="Dificuldade:" styleClass="rotulo-forte" minWidth="-Infinity"/>
+                    <ComboBox fx:id="comboFiltroDificuldade" prefWidth="95" minWidth="-Infinity"/>
+                </HBox>
+                <Button fx:id="btnLimparFiltros" text="Limpar" onAction="#limparFiltros" minWidth="-Infinity"/>
+                <Button fx:id="btnAtualizar" text="Atualizar (GET)" onAction="#atualizarLista" minWidth="-Infinity">
+                    <graphic><SVGPath styleClass="icone" content="M8 1a7 7 0 1 0 7 7h-2.2A4.8 4.8 0 1 1 8 3.2V6l4-3.8L8-1.6z"/></graphic>
+                </Button>
             </HBox>
         </VBox>
     </top>
 
+    <!-- CENTRO: tabela com a bolinha de carregando por cima -->
     <center>
-        <StackPane>
-            <padding><Insets top="0" right="16" bottom="0" left="16"/></padding>
+        <StackPane styleClass="card">
             <TableView fx:id="tabelaCenarios">
+                <placeholder><Label text="Nenhum cenário carregado"/></placeholder>
                 <columns>
-                    <TableColumn fx:id="colId"          text="#"           prefWidth="45"/>
-                    <TableColumn fx:id="colTitulo"      text="Título"      prefWidth="230"/>
-                    <TableColumn fx:id="colAlgoritmo"   text="Algoritmo"   prefWidth="120"/>
-                    <TableColumn fx:id="colDificuldade" text="Dificuldade" prefWidth="95"/>
-                    <TableColumn fx:id="colQuantidade"  text="Valores"     prefWidth="70"/>
-                    <TableColumn fx:id="colAutor"       text="Autor"       prefWidth="190"/>
+                    <TableColumn fx:id="colId" text="#" prefWidth="45"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="230">
+                        <graphic><SVGPath styleClass="icone-coluna" fillRule="EVEN_ODD" content="M0 1v6l8 8 7-7-8-8H1zM3.5 2.5a1.3 1.3 0 1 1 0 .01z"/></graphic>
+                    </TableColumn>
+                    <TableColumn fx:id="colAlgoritmo" text="Algoritmo" prefWidth="130">
+                        <graphic><SVGPath styleClass="icone-coluna" fillRule="EVEN_ODD" content="M7 0h2l.4 2.2 1.6.7 1.9-1.3 1.4 1.4-1.3 1.9.7 1.6L16 7v2l-2.2.4-.7 1.6 1.3 1.9-1.4 1.4-1.9-1.3-1.6.7L9 16H7l-.4-2.2-1.6-.7-1.9 1.3-1.4-1.4 1.3-1.9-.7-1.6L0 9V7l2.2-.4.7-1.6-1.3-1.9 1.4-1.4 1.9 1.3 1.6-.7zM8 5.5a2.5 2.5 0 1 0 .01 0z"/></graphic>
+                    </TableColumn>
+                    <TableColumn fx:id="colDificuldade" text="Dificuldade" prefWidth="110">
+                        <graphic><SVGPath styleClass="icone-coluna" content="M1 15h4V8H1zM6.5 15h4V2h-4zM12 15h4V10h-4z"/></graphic>
+                    </TableColumn>
+                    <TableColumn fx:id="colQuantidade" text="Valores" prefWidth="85">
+                        <graphic><SVGPath styleClass="icone-coluna" content="M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z"/></graphic>
+                    </TableColumn>
+                    <TableColumn fx:id="colAutor" text="Autor" prefWidth="190">
+                        <graphic><SVGPath styleClass="icone-coluna" content="M8 0a4 4 0 1 1-.01 0zM0 16c0-4 3.5-6 8-6s8 2 8 6z"/></graphic>
+                    </TableColumn>
                 </columns>
                 <columnResizePolicy>
                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
@@ -46,22 +81,32 @@
         </StackPane>
     </center>
 
+    <!-- BAIXO: mensagens e ações -->
     <bottom>
-        <VBox spacing="8">
-            <padding><Insets top="10" right="16" bottom="16" left="16"/></padding>
+        <VBox spacing="10" styleClass="card">
+            <BorderPane.margin><Insets top="12"/></BorderPane.margin>
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Label fx:id="lblMensagem" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                <Button fx:id="btnTentarNovamente" text="Tentar novamente" onAction="#tentarNovamente" disable="true"/>
+                <Button fx:id="btnTentarNovamente" text="Tentar novamente" onAction="#tentarNovamente" disable="true">
+                    <graphic><SVGPath styleClass="icone" content="M8 1a7 7 0 1 0 7 7h-2.2A4.8 4.8 0 1 1 8 3.2V6l4-3.8L8-1.6z"/></graphic>
+                </Button>
             </HBox>
             <HBox spacing="10" alignment="CENTER_LEFT">
-                <Button fx:id="btnCarregarNoVisualizador" text="Carregar no Visualizador" onAction="#carregarNoVisualizador"/>
-                <Button fx:id="btnEditar" text="Editar (PUT)" onAction="#editarCenario"/>
-                <Button fx:id="btnExcluir" text="Excluir (DELETE)" onAction="#excluirCenario"/>
+                <Button fx:id="btnCarregarNoVisualizador" text="Carregar no Visualizador" onAction="#carregarNoVisualizador">
+                    <graphic><SVGPath styleClass="icone" content="M8 0l5 5h-3v5H6V5H3zM1 12h14v3H1z"/></graphic>
+                </Button>
+                <Button fx:id="btnEditar" text="Editar (PUT)" onAction="#editarCenario">
+                    <graphic><SVGPath styleClass="icone" content="M11 0l5 5-10 10H1v-5z"/></graphic>
+                </Button>
+                <Button fx:id="btnExcluir" text="Excluir (DELETE)" onAction="#excluirCenario">
+                    <graphic><SVGPath styleClass="icone" content="M5 0h6v2h4v2H1V2h4zM2 5h12l-1 11H3z"/></graphic>
+                </Button>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label fx:id="lblContagem" styleClass="subtitulo-tela"/>
-                <Button fx:id="btnSimularFalhaRede" text="Simular falha de rede" onAction="#simularFalha"/>
+                <Label fx:id="lblContagem" styleClass="pilula-contagem"/>
+                <Button fx:id="btnSimularFalhaRede" text="Simular falha de rede" onAction="#simularFalha">
+                    <graphic><SVGPath styleClass="icone" content="M0 5a11 11 0 0 1 16 0l-1.5 1.5a9 9 0 0 0-13 0zM3 8.5a7 7 0 0 1 10 0L11.5 10a5 5 0 0 0-7 0zM6 12a3 3 0 0 1 4 0l-2 2zM1 0l15 15-1 1L0 1z"/></graphic>
+                </Button>
             </HBox>
         </VBox>
     </bottom>
-
 </BorderPane>
