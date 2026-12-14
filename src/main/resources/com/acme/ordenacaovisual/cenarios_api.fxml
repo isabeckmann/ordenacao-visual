@@ -67,7 +67,7 @@
                         <graphic><SVGPath styleClass="icone-coluna" content="M1 15h4V8H1zM6.5 15h4V2h-4zM12 15h4V10h-4z"/></graphic>
                     </TableColumn>
                     <TableColumn fx:id="colQuantidade" text="Valores" prefWidth="85">
-                        <graphic><SVGPath styleClass="icone-coluna" content="M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z"/></graphic>
+                        <graphic><SVGPath styleClass="icone-coluna" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/></graphic>
                     </TableColumn>
                     <TableColumn fx:id="colAutor" text="Autor" prefWidth="190">
                         <graphic><SVGPath styleClass="icone-coluna" content="M8 0a4 4 0 1 1-.01 0zM0 16c0-4 3.5-6 8-6s8 2 8 6z"/></graphic>

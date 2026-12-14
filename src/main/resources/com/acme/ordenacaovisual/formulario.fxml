@@ -61,7 +61,7 @@
         <!-- 3. Lista de valores -->
         <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
             <Label text="Lista de valores * (5 a 50 números de 1 a 300, separados por vírgula)" styleClass="rotulo-campo">
-                <graphic><SVGPath styleClass="icone-coluna" content="M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z"/></graphic>
+                <graphic><SVGPath styleClass="icone-coluna" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/></graphic>
             </Label>
             <TextField fx:id="txtValores" promptText="Ex.: 5, 3, 8, 1, 9" maxWidth="Infinity"/>
             <Label fx:id="lblErroValores" styleClass="erro"/>

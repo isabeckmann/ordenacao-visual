@@ -43,13 +43,22 @@
     -fx-padding: 14 20;
 }
 
-.estrela {
-    -fx-fill: -cor-primaria;
+/* Estrelas: degradê, pontas arredondadas, contorno branco e sombra suave */
+.estrela, .estrela-azul, .estrela-verde, .estrela-amarela, .brilho {
+    -fx-stroke-width: 1.2;
+    -fx-stroke-line-join: round;
+    -fx-stroke: white;
+    -fx-effect: dropshadow(gaussian, rgba(131, 24, 67, 0.25), 6, 0, 0, 2);
 }
-
-.estrela-azul { -fx-fill: #60a5fa; }
-.estrela-verde { -fx-fill: #4ade80; }
-.estrela-amarela { -fx-fill: #facc15; }
+.estrela        { -fx-fill: linear-gradient(to bottom, #f9a8d4, #db2777); }
+.estrela-azul   { -fx-fill: linear-gradient(to bottom, #bae6fd, #3b82f6); }
+.estrela-verde  { -fx-fill: linear-gradient(to bottom, #bbf7d0, #16a34a); }
+.estrela-amarela { -fx-fill: linear-gradient(to bottom, #fef08a, #f59e0b); }
+.brilho {
+    -fx-fill: white;
+    -fx-stroke: #f9a8d4;
+    -fx-stroke-width: 0.8;
+}
 
 /* ---------- Menu lateral ---------- */
 .menu-lateral {

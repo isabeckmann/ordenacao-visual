@@ -13,10 +13,13 @@
         <VBox styleClass="menu-lateral" spacing="12">
             <padding><Insets top="22" right="14" bottom="16" left="14"/></padding>
 
-            <HBox spacing="4" alignment="CENTER_LEFT">
+            <HBox spacing="2" alignment="CENTER_LEFT">
                 <padding><Insets bottom="14"/></padding>
                 <Label text="AlgoLab" styleClass="menu-titulo"/>
-                <SVGPath styleClass="estrela-amarela" content="M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z"/>
+                <VBox spacing="0" alignment="TOP_LEFT">
+                    <SVGPath styleClass="estrela-amarela" scaleX="1.25" scaleY="1.25" rotate="12" translateY="-6" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                    <SVGPath styleClass="brilho" scaleX="0.6" scaleY="0.6" translateX="10" translateY="-4" content="M8.00 0.00 L9.56 6.44 L16.00 8.00 L9.56 9.56 L8.00 16.00 L6.44 9.56 L0.00 8.00 L6.44 6.44 Z"/>
+                </VBox>
             </HBox>
 
             <Button fx:id="btnMenuVisualizador" text="Visualizador" onAction="#abrirVisualizador" maxWidth="Infinity">
@@ -30,10 +33,12 @@
             </Button>
 
             <Region VBox.vgrow="ALWAYS"/>
-            <HBox spacing="10" alignment="CENTER">
-                <SVGPath styleClass="estrela" scaleX="1.6" scaleY="1.6" content="M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z"/>
-                <SVGPath styleClass="estrela-azul" scaleX="1.2" scaleY="1.2" content="M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z"/>
-                <SVGPath styleClass="estrela-verde" content="M8 0l2.4 5 5.6.6-4.2 3.8 1.2 5.6L8 12.2 3 15l1.2-5.6L0 5.6 5.6 5z"/>
+            <HBox spacing="14" alignment="BOTTOM_CENTER">
+                <padding><Insets bottom="6"/></padding>
+                <SVGPath styleClass="estrela" scaleX="2.0" scaleY="2.0" rotate="-12" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                <SVGPath styleClass="brilho" scaleX="0.8" scaleY="0.8" translateY="-22" content="M8.00 0.00 L9.56 6.44 L16.00 8.00 L9.56 9.56 L8.00 16.00 L6.44 9.56 L0.00 8.00 L6.44 6.44 Z"/>
+                <SVGPath styleClass="estrela-azul" scaleX="1.5" scaleY="1.5" rotate="8" translateY="-4" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
+                <SVGPath styleClass="estrela-verde" scaleX="1.2" scaleY="1.2" rotate="-6" content="M8.00 0.40 L10.12 5.49 L15.61 5.93 L11.42 9.51 L12.70 14.87 L8.00 12.00 L3.30 14.87 L4.58 9.51 L0.39 5.93 L5.88 5.49 Z"/>
             </HBox>
         </VBox>
     </left>
