@@ -55,7 +55,7 @@ Contrato:    VisualizadorCallback        (algoritmo -> visualizador)
   dentro. A `Main-Class` é `Launcher` (e não `App`) porque o Java recusa
   iniciar pelo classpath uma classe que estende `Application`.
 
-## Como plugar um algoritmo (Pessoa 3)
+## Como plugar um algoritmo
 
 1. Criar a classe implementando `AlgoritmoOrdenacao`.
 2. Em `ordenar(...)`, chamar o callback a cada passo:
@@ -102,15 +102,8 @@ Para usar outra API com as mesmas rotas (ex.: json-server), rode com
 | Falha de comunicação com nova tentativa | Botão **Simular falha de rede**: a próxima requisição vai para um endereço sem servidor e falha de verdade; a tabela continua utilizável e **Tentar novamente** repete a operação. No formulário, os dados ficam preenchidos para reenviar |
 | Separação interface / validação / API | `*Controller` + FXML · `ValidadorCenario` · pacote `api` |
 
-### Roteiro sugerido para a apresentação
+## Grupo
+* [Isadora Beckmann](https://github.com/isabeckmann)
+* [Julia Picinini](https://github.com/jupicinink)
+* [Luiza Graminho](https://github.com/Luiza-graminho)
 
-1. **Visualizador:** escolher algoritmo e cenário, Ordenar, Pausar, Próximo passo.
-2. **Cenários:** a lista chega por GET (indicador de carregamento); buscar "quick",
-   filtrar por dificuldade, Limpar filtros.
-3. Selecionar um cenário → **Carregar no Visualizador** → Ordenar.
-4. **Novo Cenário:** clicar em Salvar vazio (erros em todos os campos), corrigir
-   e salvar (POST) → volta para Cenários com o item novo.
-5. **Editar** esse cenário → mudar a dificuldade → Salvar alterações (PUT).
-6. **Excluir** → confirmar (DELETE).
-7. **Simular falha de rede** → mensagem de erro, a tabela continua funcionando →
-   **Tentar novamente** → sucesso.
