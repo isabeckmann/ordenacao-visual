@@ -2,19 +2,20 @@
 
 /* Paleta do app: muda aqui, muda tudo */
 .root {
-    -cor-primaria: #ec4899;          /* rosa forte: ações principais */
-    -cor-primaria-escura: #db2777;
+    -cor-primaria: #db2777;          /* rosa forte: ações principais (contraste 4.6:1) */
+    -cor-primaria-escura: #be185d;
     -cor-primaria-clara: #fce7f3;    /* rosa bem claro: fundos de destaque */
-    -cor-lilas: #8b5cf6;             /* pseudocódigo e detalhes */
+    -cor-lilas: #7c3aed;             /* pseudocódigo e detalhes (contraste 5.7:1) */
     -cor-lilas-claro: #f3e8ff;
     -cor-azul-claro: #e0f2fe;        /* caixa de complexidade */
     -cor-fundo: #fdf2f8;
     -cor-card: white;
     -cor-texto: #1e1b4b;             /* azul-marinho, fica bonito com rosa */
     -cor-texto-suave: #6b6585;
-    -cor-borda: #f5d0e6;
+    -cor-borda: #f5d0e6;             /* só decoração (cards) */
+    -cor-borda-campo: #c2558f;       /* bordas de campos: 3:1 com o branco */
     -cor-erro: #e11d48;
-    -cor-sucesso: #16a34a;
+    -cor-sucesso: #15803d;
     -cor-destaque: #fde68a;
 
     -fx-font-family: "System";
@@ -58,10 +59,10 @@
 }
 
 .menu-titulo {
-    -fx-text-fill: white;
+    -fx-text-fill: #831843;
     -fx-font-size: 28px;
     -fx-font-weight: bold;
-    -fx-effect: dropshadow(gaussian, #be185d, 0, 1, 2, 2);
+    -fx-effect: dropshadow(gaussian, white, 0, 1, 2, 2);
 }
 
 .menu-lateral .button {
@@ -88,7 +89,7 @@
 
 .menu-lateral .button.menu-ativo,
 .menu-lateral .button:pressed {
-    -fx-background-color: linear-gradient(to right, #f472b6, #ec4899);
+    -fx-background-color: linear-gradient(to right, #db2777, #be185d);
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
@@ -124,7 +125,7 @@
 
 /* Botões de ação principal */
 #btnSalvar, #btnOrdenar, #btnAtualizar {
-    -fx-background-color: linear-gradient(to right, #f472b6, #ec4899);
+    -fx-background-color: linear-gradient(to right, #db2777, #be185d);
     -fx-border-color: transparent;
     -fx-text-fill: white;
     -fx-font-weight: bold;
@@ -163,7 +164,7 @@
 .text-field, .text-area, .combo-box {
     -fx-background-radius: 14;
     -fx-border-radius: 14;
-    -fx-border-color: -cor-borda;
+    -fx-border-color: -cor-borda-campo;
     -fx-border-width: 1.5;
     -fx-background-color: white;
 }
@@ -189,7 +190,7 @@
 
 /* ---------- Sliders rosa ---------- */
 .slider .track {
-    -fx-background-color: #fbcfe8;
+    -fx-background-color: -cor-borda-campo;
     -fx-background-radius: 4;
     -fx-pref-height: 6;
 }
@@ -418,7 +419,7 @@
 .campo-busca, .pilula-filtro {
     -fx-background-color: white;
     -fx-background-radius: 22;
-    -fx-border-color: #e9d5ff;
+    -fx-border-color: #8b5cf6;
     -fx-border-width: 1.5;
     -fx-border-radius: 22;
     -fx-padding: 4 12;
@@ -433,13 +434,13 @@
 
 /* Botões roxos (como na imagem) */
 #btnAtualizar, #btnCarregarNoVisualizador {
-    -fx-background-color: linear-gradient(to right, #8b5cf6, #6d5bf0);
+    -fx-background-color: linear-gradient(to right, #7c3aed, #6d28d9);
     -fx-border-color: transparent;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-effect: dropshadow(gaussian, rgba(109, 91, 240, 0.35), 10, 0, 0, 3);
 }
-#btnAtualizar:hover, #btnCarregarNoVisualizador:hover { -fx-background-color: #6d28d9; }
+#btnAtualizar:hover, #btnCarregarNoVisualizador:hover { -fx-background-color: #5b21b6; }
 #btnAtualizar .icone, #btnCarregarNoVisualizador .icone { -fx-fill: white; }
 
 #btnEditar, #btnSimularFalhaRede {
@@ -450,12 +451,12 @@
 }
 
 #btnExcluir {
-    -fx-background-color: linear-gradient(to right, #fb7185, #f43f5e);
+    -fx-background-color: linear-gradient(to right, #e11d48, #be123c);
     -fx-border-color: transparent;
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
-#btnExcluir:hover { -fx-background-color: #e11d48; }
+#btnExcluir:hover { -fx-background-color: #9f1239; }
 #btnExcluir .icone { -fx-fill: white; }
 
 .pilula-contagem {
@@ -499,4 +500,29 @@
 .rotulo-campo {
     -fx-font-weight: bold;
     -fx-graphic-text-gap: 8;
+}
+
+/* ===================== Acessibilidade ===================== */
+/* Texto de exemplo (placeholder) legível: 5.5:1 */
+.text-input {
+    -fx-prompt-text-fill: #6b6585;
+}
+
+/* Foco do teclado bem visível (só aparece ao navegar com Tab) */
+.button:focus-visible,
+.menu-lateral .button:focus-visible,
+#btnSalvar:focus-visible, #btnOrdenar:focus-visible, #btnAtualizar:focus-visible,
+#btnCarregarNoVisualizador:focus-visible, #btnExcluir:focus-visible, #btnPausar:focus-visible,
+#btnEditar:focus-visible, #btnSimularFalhaRede:focus-visible {
+    -fx-border-color: #1e1b4b;
+    -fx-border-width: 2.5;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: #1e1b4b;
+    -fx-border-width: 2.5;
+}
+
+.slider:focused .thumb {
+    -fx-border-color: #1e1b4b;
 }

@@ -77,10 +77,11 @@ public class VisualizadorController implements VisualizadorCallback, TelaControl
     private int totalTrocas = 0;
 
     // --- Cores Padrão ---
-    private static final Color COR_PADRAO = Color.web("#f472b6");     // rosa
-    private static final Color COR_COMPARANDO = Color.web("#8b5cf6"); // lilás
-    private static final Color COR_TROCANDO = Color.web("#f59e0b");   // laranja
-    private static final Color COR_ORDENADO = Color.web("#22c55e");   // verde
+    // Cores com contraste mínimo de 3:1 contra o fundo branco (WCAG 1.4.11)
+    private static final Color COR_PADRAO = Color.web("#db2777");     // rosa
+    private static final Color COR_COMPARANDO = Color.web("#7c3aed"); // roxo
+    private static final Color COR_TROCANDO = Color.web("#d97706");   // laranja
+    private static final Color COR_ORDENADO = Color.web("#16a34a");   // verde
 
     @FXML
     public void initialize() {
